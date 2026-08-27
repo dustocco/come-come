@@ -149,10 +149,25 @@ describe.skipIf(!configurado)('RLS', () => {
 
   afterAll(async () => {
     if (!configurado) return;
+
     await admin!.from('foods').delete().eq('taco_id', 999001);
     await admin!.from('households').delete().in('id', [casaAB, casaC]);
+
+    // A limpeza CHECA o erro e falha alto. A versão anterior ignorava o retorno
+    // de deleteUser, e com isso duas contas de teste vazaram silenciosamente
+    // enquanto uma chave estrangeira sem ação de delete tornava impossível
+    // apagar usuário. O bug era do schema, mas quem o escondeu foi este bloco.
+    const falhas: string[] = [];
     for (const ator of [a, b, c]) {
-      if (ator?.userId) await admin!.auth.admin.deleteUser(ator.userId);
+      if (!ator?.userId) continue;
+      const { error } = await admin!.auth.admin.deleteUser(ator.userId);
+      if (error) falhas.push(`${ator.email}: ${error.message}`);
+    }
+
+    if (falhas.length > 0) {
+      throw new Error(
+        'Contas de teste vazaram no banco, limpe à mão:\n' + falhas.join('\n'),
+      );
     }
   }, 60_000);
 

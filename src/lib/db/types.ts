@@ -273,7 +273,7 @@ export type Database = {
       household_members: {
         Row: {
           created_at: string
-          created_by: string
+          created_by: string | null
           household_id: string
           id: string
           joined_at: string
@@ -285,7 +285,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
-          created_by: string
+          created_by?: string | null
           household_id: string
           id?: string
           joined_at?: string
@@ -297,7 +297,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          created_by?: string
+          created_by?: string | null
           household_id?: string
           id?: string
           joined_at?: string
@@ -320,7 +320,7 @@ export type Database = {
       households: {
         Row: {
           created_at: string
-          created_by: string
+          created_by: string | null
           deleted_at: string | null
           id: string
           name: string
@@ -329,7 +329,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
-          created_by: string
+          created_by?: string | null
           deleted_at?: string | null
           id?: string
           name: string
@@ -338,7 +338,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          created_by?: string
+          created_by?: string | null
           deleted_at?: string | null
           id?: string
           name?: string
@@ -543,7 +543,7 @@ export type Database = {
       meal_template_items: {
         Row: {
           created_at: string
-          created_by: string
+          created_by: string | null
           food_id: string
           food_portion_id: string | null
           household_id: string
@@ -559,7 +559,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
-          created_by: string
+          created_by?: string | null
           food_id: string
           food_portion_id?: string | null
           household_id: string
@@ -575,7 +575,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          created_by?: string
+          created_by?: string | null
           food_id?: string
           food_portion_id?: string | null
           household_id?: string
@@ -623,7 +623,7 @@ export type Database = {
       meal_templates: {
         Row: {
           created_at: string
-          created_by: string
+          created_by: string | null
           deleted_at: string | null
           household_id: string
           id: string
@@ -637,7 +637,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
-          created_by: string
+          created_by?: string | null
           deleted_at?: string | null
           household_id: string
           id?: string
@@ -651,7 +651,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          created_by?: string
+          created_by?: string | null
           deleted_at?: string | null
           household_id?: string
           id?: string
@@ -806,7 +806,7 @@ export type Database = {
         Row: {
           brand: string | null
           created_at: string
-          created_by: string
+          created_by: string | null
           days_in_use: number | null
           days_to_open: number | null
           days_total: number | null
@@ -829,7 +829,7 @@ export type Database = {
         Insert: {
           brand?: string | null
           created_at?: string
-          created_by: string
+          created_by?: string | null
           days_in_use?: number | null
           days_to_open?: number | null
           days_total?: number | null
@@ -852,7 +852,7 @@ export type Database = {
         Update: {
           brand?: string | null
           created_at?: string
-          created_by?: string
+          created_by?: string | null
           days_in_use?: number | null
           days_to_open?: number | null
           days_total?: number | null
