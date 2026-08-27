@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Manter o exemplo versionado; os .env reais continuam ignorados.
 !.env.example
+
+# Estado local do Supabase CLI (ref do projeto, url do pooler).
+supabase/.temp/
