@@ -8,6 +8,12 @@
  * Uso:
  *   node scripts/seed-household.mjs "Nome da casa" email1@exemplo.com [email2@...]
  *
+ * Cada e-mail aceita um nome de exibição depois de dois-pontos:
+ *   node scripts/seed-household.mjs "Nossa casa" "ana@ex.com:Ana" "bo@ex.com:Bo"
+ *
+ * Sem isso o nome vira o pedaço do e-mail antes do arroba, que quase nunca é o
+ * nome da pessoa.
+ *
  * O primeiro e-mail vira `owner`, os demais viram `member`. Idempotente: rodar
  * de novo com a mesma casa não duplica nada.
  *
@@ -31,7 +37,18 @@ function loadEnvLocal() {
   return env;
 }
 
-const [householdName, ...emails] = process.argv.slice(2);
+const [householdName, ...args] = process.argv.slice(2);
+
+/** Aceita "email@dominio.com" ou "email@dominio.com:Nome de Exibição". */
+const entries = args.map((arg) => {
+  const at = arg.indexOf("@");
+  const colon = arg.indexOf(":", at);
+  return colon === -1
+    ? { email: arg, displayName: null }
+    : { email: arg.slice(0, colon), displayName: arg.slice(colon + 1).trim() };
+});
+
+const emails = entries.map((e) => e.email);
 
 if (!householdName || emails.length === 0) {
   console.error(
@@ -106,13 +123,15 @@ async function main() {
   }
 
   for (const [index, user] of users.entries()) {
-    const displayName = user.email.split("@")[0];
+    const displayName = entries[index].displayName || user.email.split("@")[0];
 
+    // Sem ignoreDuplicates: rodar de novo com um nome diferente deve corrigir o
+    // nome, não ser ignorado em silêncio.
     const { error: profileError } = await admin
       .from("profiles")
       .upsert(
         { id: user.id, display_name: displayName, created_by: user.id },
-        { onConflict: "id", ignoreDuplicates: true },
+        { onConflict: "id" },
       );
     if (profileError) throw profileError;
 
@@ -130,7 +149,9 @@ async function main() {
       );
     if (memberError) throw memberError;
 
-    console.log(`  ${user.email} ligado como ${index === 0 ? "owner" : "member"}`);
+    console.log(
+      `  ${displayName} <${user.email}> ligado como ${index === 0 ? "owner" : "member"}`,
+    );
   }
 
   console.log("\npronto. As contas já entram no app e enxergam a mesma dispensa.");
