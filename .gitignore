@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Manter o exemplo versionado; os .env reais continuam ignorados.
+!.env.example
