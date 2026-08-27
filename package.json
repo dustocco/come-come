@@ -13,7 +13,9 @@
     "db:push": "supabase db push",
     "db:diff": "supabase db diff --linked",
     "db:types": "supabase gen types typescript --linked > src/lib/db/types.ts",
-    "test:rls": "vitest run src/test/rls.test.ts"
+    "test:rls": "vitest run src/test/rls.test.ts",
+    "seed:household": "node scripts/seed-household.mjs",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.5",

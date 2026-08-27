@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Tokens nomeados por FUNÇÃO, nunca por cor. `surface` e não `branco`, `accent`
+ * e não `verde`. É o que permite o tema escuro existir sem que metade dos nomes
+ * passe a mentir, e é a convenção já usada no mala-40 e no nossa-bici.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background: #fbfaf7;
+  --surface: #ffffff;
+  --surface-raised: #f4f2ec;
+  --border: #e4e1d8;
+
+  --text: #1c2620;
+  --text-muted: #5f6b64;
+  --text-faint: #8b958f;
+
+  --accent: #2f6b4f;
+  --accent-hover: #26583f;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e3f0e8;
+
+  --warn: #b4622a;
+  --warn-soft: #fbeee2;
+  --danger: #a33a3a;
+  --danger-soft: #fbe9e9;
+
+  --shadow-card: 0 1px 2px rgb(28 38 32 / 0.06), 0 1px 3px rgb(28 38 32 / 0.04);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #121714;
+    --surface: #1a211d;
+    --surface-raised: #222b26;
+    --border: #2b352f;
+
+    --text: #ecf1ee;
+    --text-muted: #9aa69f;
+    --text-faint: #6d7a73;
+
+    --accent: #6fbf95;
+    --accent-hover: #85cfa8;
+    --accent-contrast: #10201a;
+    --accent-soft: #1e3529;
+
+    --warn: #e0965c;
+    --warn-soft: #2e2318;
+    --danger: #e08585;
+    --danger-soft: #2e1c1c;
+
+    --shadow-card: none;
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+html {
+  /* O pull-to-refresh do Safari brigando com lista rolável é o primeiro atrito
+     que se sente num PWA instalado. */
+  overscroll-behavior-y: contain;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-family:
+    ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Altura da barra de abas, somada ao respiro do indicador de home do iPhone.
+ * Sem o env(), a barra fica POR BAIXO do indicador e o app parece quebrado no
+ * primeiro segundo de uso, que é o pior momento possível para parecer quebrado.
+ */
+:root {
+  --tab-bar-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Alvo de toque nunca abaixo de 44px, que é o mínimo da Apple. */
+@media (pointer: coarse) {
+  button,
+  a[role="button"],
+  [role="tab"] {
+    min-height: 44px;
+  }
 }
